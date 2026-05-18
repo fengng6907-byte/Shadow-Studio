@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { createFalClient } from "@fal-ai/client";
 
-const fal = createFalClient({ credentials: process.env.FAL_KEY });
+function getFal() {
+  return createFalClient({ credentials: process.env.FAL_KEY });
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -47,6 +49,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const fal = getFal();
     const result = await fal.subscribe("fal-ai/flux/inpainting", {
       input: {
         image_url: sourceImageUrl,
